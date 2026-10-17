@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Os maiores polos de cinema do mundo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8edf2;--surface:#f6f8fa;--ink:#14213d;--muted:#51607a;--line:#c5cfdb;--asia:#c8374b;--africa:#1f8a55;--am:#c98a14;--eu:#2d62b8;--ibero:#7a4a95;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101826;--surface:#182234;--ink:#eef2f8;--muted:#9fb0c9;--line:#2e3c55;--asia:#ef6a7b;--africa:#4cc988;--am:#efb34a;--eu:#6b9bee;--ibero:#b98ad4}}
+:root[data-theme="dark"]{--bg:#101826;--surface:#182234;--ink:#eef2f8;--muted:#9fb0c9;--line:#2e3c55;--asia:#ef6a7b;--africa:#4cc988;--am:#efb34a;--eu:#6b9bee;--ibero:#b98ad4}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Figtree,system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:40px 20px 64px}
+h1{font:800 clamp(2.2rem,7vw,4.2rem)/1 "Bricolage Grotesque",Figtree,sans-serif;letter-spacing:-.03em;margin:0 0 14px;max-width:14ch}
+.lead{color:var(--muted);max-width:56ch;margin:0 0 28px}
+.controls{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:18px}
+.chips,.sort{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip,.sbtn{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:5px 13px;font-size:.9rem;display:inline-flex;align-items:center;gap:7px}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed="true"],.sbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed="true"] i{outline:2px solid var(--bg)}
+:focus-visible{outline:3px solid var(--eu);outline-offset:2px}
+.axis{display:grid;grid-template-columns:44px minmax(0,1fr);font-size:.78rem;color:var(--muted);margin:0 0 4px}
+.axis div{display:flex;justify-content:space-between;padding-left:150px}
+@media(max-width:640px){.axis div{padding-left:0}}
+ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li{border-bottom:1px solid var(--line)}
+.row{width:100%;background:none;border:0;text-align:left;display:grid;grid-template-columns:44px 150px minmax(0,1fr);align-items:center;gap:0;padding:14px 0}
+.row:hover{background:var(--surface)}
+.rk{font:800 1.5rem "Bricolage Grotesque",sans-serif;color:var(--c)}
+.nm{font-weight:600;line-height:1.25;padding-right:10px}
+.nm small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+.track{position:relative;height:26px;background-image:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 25%);background-size:100% 100%;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.band{position:absolute;top:3px;bottom:3px;background:var(--c);border-radius:3px;transition:width .5s,left .5s}
+.band.open{background:linear-gradient(90deg,var(--c) 70%,transparent)}
+.val{position:absolute;top:0;line-height:26px;font-size:.82rem;font-weight:600;white-space:nowrap;padding-left:8px}
+.qual{height:26px;line-height:26px;font-size:.84rem;color:var(--muted);border-bottom:1.5px dotted var(--line);padding-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.detail{display:none;padding:2px 0 20px 44px;max-width:62ch}
+li.open .detail{display:block}
+.detail p{margin:0 0 10px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:.8rem;border:1px solid var(--c);color:var(--c);border-radius:6px;padding:1px 8px}
+.hide{display:none}
+.note{margin-top:24px;color:var(--muted);font-size:.85rem;max-width:62ch}
+@media(max-width:640px){
+.axis{display:none}
+.row{grid-template-columns:36px minmax(0,1fr);row-gap:6px}
+.row .track,.row .qual{grid-column:2}
+.detail{padding-left:36px}}
+.refs{margin-top:44px;border-top:1px solid var(--line);padding-top:24px}
+.refs h2{font:800 1.4rem "Bricolage Grotesque",Figtree,sans-serif;margin:0 0 12px}
+.refs ul{margin:0;padding-left:1.1em;max-width:70ch;font-size:.92rem}
+.refs li{border:0;margin-bottom:10px}
+.refs a{color:var(--eu);overflow-wrap:anywhere}
+.refs p{color:var(--muted);font-size:.85rem;max-width:70ch}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.9rem}
+footer strong{color:var(--ink);font-weight:600}
+@media(prefers-reduced-motion:reduce){.band{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Quem faz mais filmes no mundo?</h1>
+<p class="lead">Dez polos do cinema, do maior volume de lançamentos ao maior peso de mercado. Toque em um país para ver detalhes. Filtre por região ou reordene a lista.</p>
+
+<div class="controls">
+  <div class="chips" id="chips" role="group" aria-label="Filtrar por região"></div>
+  <div class="sort" role="group" aria-label="Ordenar lista">
+    <button class="sbtn" data-sort="rank" aria-pressed="true">Ranking original</button>
+    <button class="sbtn" data-sort="vol" aria-pressed="false">Filmes por ano</button>
+  </div>
+</div>
+
+<div class="axis" aria-hidden="true"><span></span><div><span>0</span><span>500</span><span>1.000</span><span>1.500</span><span>2.000 filmes/ano</span></div></div>
+<ol id="list"></ol>
+
+<p class="note">As faixas mostram a produção anual aproximada informada para cada país. Onde o dado não traz um número, a linha pontilhada indica uma descrição qualitativa. Faixas com degradê indicam “mais de” o valor máximo.</p>
+
+<section class="refs" aria-labelledby="refs-t">
+<h2 id="refs-t">Referências</h2>
+<ul>
+<li>UNESCO Institute for Statistics (UIS). Análise da pesquisa sobre filmes de longa-metragem: produção mundial de 7.610 longas em 2013, com Índia (1.724), EUA (738), China (638), Japão (591) e França (270). <a href="https://uis.unesco.org/fr/node/11204" target="_blank" rel="noopener">uis.unesco.org</a></li>
+<li>SESRIC. Resumo de dados da UIS sobre filmes nacionais: Índia (1.907), Nigéria (997), EUA (791), China (686) e Japão (581), último ano disponível de cada país. <a href="https://www.sesric.org/didyouknow/doc/DYK_NATIONALFEATUREFILMS_2015.pdf" target="_blank" rel="noopener">sesric.org</a></li>
+<li>ONU News (2009). Nigéria supera Hollywood como segundo maior produtor de filmes, com base na pesquisa da UIS de 2006. <a href="https://news.un.org/en/story/2009/05/299102-nigeria-surpasses-hollywood-worlds-second-largest-film-producer-un" target="_blank" rel="noopener">news.un.org</a></li>
+<li>Guinness World Records. Maior produção anual de filmes: Índia, com dados do Central Board of Film Certification (CBFC). <a href="https://guinnessworldrecords.com/world-records/largest-annual-film-output" target="_blank" rel="noopener">guinnessworldrecords.com</a></li>
+<li>South China Morning Post (2026), com dados da China Film Administration. Bilheteria chinesa de 2025: 51,8 bilhões de yuans (US$ 7,4 bilhões), segundo maior mercado do mundo. <a href="https://www.scmp.com/economy/china-economy/article/3338521/chinas-box-office-22-2025-us74-billion-led-record-breaking-ne-zha-2" target="_blank" rel="noopener">scmp.com</a></li>
+</ul>
+<p>As informações sobre França, Reino Unido, Coreia do Sul, Alemanha, México, Espanha e Brasil, assim como a liderança dos EUA em receita e valor de mercado. Os números de produção desta página são aproximados e podem variar conforme o ano e a metodologia de cada fonte.</p>
+<p>Blumenau, 16 de outubro de 2026.</p>
+</section>
+</main>
+<footer>
+<div><strong>Prof. Dr. Albio Fabian Melchioretto</strong></div>
+</footer>
+
+<script>
+var R={asia:{n:"Ásia",c:"var(--asia)"},africa:{n:"África",c:"var(--africa)"},am:{n:"América do Norte",c:"var(--am)"},eu:{n:"Europa",c:"var(--eu)"},ibero:{n:"Ibero-América",c:"var(--ibero)"}};
+var D=[
+{rk:1,f:"",n:"Índia",s:"Bollywood, Kollywood, Tollywood",r:"asia",min:1500,max:1900,t:["Maior volume do mundo","Polos regionais"],d:"É o país que mais produz filmes em quantidade, superando 1.500 a 1.900 por ano. O volume vem de vários polos regionais, com destaque para Bollywood (cinema em hindi), Kollywood e Tollywood."},
+{rk:2,f:"",n:"Nigéria",s:"Nollywood",r:"africa",min:1000,max:1200,t:["Distribuição digital","Produção ágil"],d:"Uma das maiores indústrias em volume do planeta, com cerca de 1.000 a 1.200 filmes por ano. O modelo é ágil e se apoia em distribuição digital e em vídeo."},
+{rk:3,f:"",n:"Estados Unidos",s:"Hollywood",r:"am",q:"Centenas de longas de grande orçamento",t:["Maior receita","Alcance global","Maior valor de mercado"],d:"Não é o primeiro em número bruto de títulos, mas produz centenas de longas de grande orçamento por ano. Lidera isoladamente em receita, alcance global e valor de mercado."},
+{rk:4,f:"",n:"China",s:"Chinawood",r:"asia",min:400,max:600,plus:1,t:["2º maior mercado","2ª maior bilheteria"],d:"Produz em média 400 a 600 filmes ou mais por ano e conta com o segundo maior mercado consumidor e a segunda maior bilheteria do mundo."},
+{rk:5,f:"",n:"Japão",s:"Cinema e anime",r:"asia",min:500,max:600,plus:1,t:["Anime","Tradição audiovisual"],d:"Potência audiovisual tradicional, produz centenas de filmes e animações (anime) todos os anos, na casa de 500 a 600 títulos ou mais."},
+{rk:6,f:"",n:"França",s:"Berço do cinema",r:"eu",q:"Maior produtor da Europa",t:["Incentivo estatal","Berço histórico"],d:"Um dos berços históricos do cinema e o maior produtor da Europa, com forte incentivo estatal à cultura e à produção local."},
+{rk:7,f:"",n:"Reino Unido",s:"Co-produções e grandes estúdios",r:"eu",q:"Entre os maiores volumes ocidentais",t:["Co-produções internacionais","Grandes estúdios"],d:"Grande polo de co-produções internacionais e de grandes estúdios, figurando de forma consistente entre os maiores volumes do Ocidente."},
+{rk:8,f:"",n:"Coreia do Sul",s:"Cinema e séries",r:"asia",q:"Consolidada pelo volume e pelo impacto cultural",t:["Impacto cultural","Roteiros e séries"],d:"Consolidada globalmente tanto pelo volume da produção local quanto pelo impacto cultural de seus roteiros e séries."},
+{rk:9,f:"",n:"Alemanha",s:"Co-produção europeia",r:"eu",q:"Forte infraestrutura de produção",t:["Infraestrutura","Co-produção europeia"],d:"Forte infraestrutura de produção e de co-produção europeia."},
+{rk:10,f:"",n:"México, Espanha e Brasil",s:"Ibero-América",r:"ibero",q:"Revezam posições conforme o ano",t:["Fomento nacional","Posições variáveis"],d:"Revezam posições dependendo do ano e do fomento às produções nacionais da Ibero-América."}
+];
+var active=new Set(Object.keys(R)),sort="rank";
+var chips=document.getElementById("chips"),list=document.getElementById("list");
+function fmt(n){return n.toLocaleString("pt-BR")}
+Object.keys(R).forEach(function(k){
+  var b=document.createElement("button");b.className="chip";b.setAttribute("aria-pressed","true");b.style.setProperty("--c",R[k].c);
+  b.innerHTML="<i></i>"+R[k].n;
+  b.onclick=function(){
+    if(active.has(k)){if(active.size>1)active.delete(k)}else active.add(k);
+    if(active.size===Object.keys(R).length||!active.has(k)&&false){}
+    chips.querySelectorAll(".chip").forEach(function(x,i){x.setAttribute("aria-pressed",active.has(Object.keys(R)[i]))});
+    render();
+  };
+  chips.appendChild(b);
+});
+document.querySelectorAll(".sbtn").forEach(function(b){
+  b.onclick=function(){sort=b.dataset.sort;document.querySelectorAll(".sbtn").forEach(function(x){x.setAttribute("aria-pressed",x===b)});render()}
+});
+var openId=null;
+function render(){
+  var rows=D.filter(function(x){return active.has(x.r)});
+  if(sort==="vol")rows.sort(function(a,b){return (b.max||-1)-(a.max||-1)||a.rk-b.rk});
+  list.innerHTML="";
+  rows.forEach(function(x){
+    var li=document.createElement("li");li.style.setProperty("--c",R[x.r].c);
+    if(openId===x.rk)li.className="open";
+    var viz;
+    if(x.max){
+      var l=x.min/2000*100,w=(x.max-x.min)/2000*100;
+      viz='<div class="track"><div class="band'+(x.plus?" open":"")+'" style="left:'+l+'%;width:'+w+'%"></div><span class="val" style="left:'+(x.max/2000*100)+'%">'+fmt(x.min)+"–"+fmt(x.max)+(x.plus?"+":"")+"</span></div>";
+    }else viz='<div class="qual">'+x.q+"</div>";
+    li.innerHTML='<button class="row" aria-expanded="'+(openId===x.rk)+'"><span class="rk">'+x.rk+'</span><span class="nm">'+x.f+" "+x.n+"<small>"+x.s+"</small></span>"+viz+'</button><div class="detail"><p>'+x.d+'</p><div class="tags">'+x.t.map(function(t){return '<span class="tag">'+t+"</span>"}).join("")+"</div></div>";
+    li.querySelector(".row").onclick=function(){openId=openId===x.rk?null:x.rk;render()};
+    list.appendChild(li);
+  });
+}
+render();
+</script>
+</body>
+</html>
