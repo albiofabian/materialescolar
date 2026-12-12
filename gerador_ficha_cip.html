@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gerador de Ficha Catalográfica (CIP)</title>
+<meta name="claude:search" content="Ferramenta para preencher os dados de uma obra e gerar uma ficha catalográfica no modelo CIP, com autor, título, edição, publicação, descrição física, assuntos, CDD, Cutter e bibliotecário. A ficha é atualizada enquanto se digita e pode ser copiada, salva em texto ou impressa. Também conhecida como gerador de ficha catalográfica.">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f3f4f6; color: #1f2937; }
+  header { background: #1e3a5f; color: #fff; padding: 14px 24px; }
+  header h1 { margin: 0; font-size: 20px; font-weight: 600; }
+  main { display: flex; gap: 20px; padding: 20px; align-items: flex-start; flex-wrap: wrap; }
+  form { flex: 1 1 380px; max-width: 520px; background: #fff; border-radius: 8px; padding: 16px 20px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 4px; }
+  label small { font-weight: 400; color: #6b7280; }
+  input, textarea { width: 100%; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 5px; font: inherit; font-size: 14px; }
+  input:focus, textarea:focus { outline: 2px solid #3b82f6; border-color: #3b82f6; }
+  textarea { resize: vertical; min-height: 64px; }
+  .par { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .lado { flex: 1 1 500px; position: sticky; top: 16px; }
+  .ficha { background: #fff; border: 1px solid #000; padding: 0.6cm; font-family: Consolas, "Courier New", monospace; font-size: 13px; white-space: pre; width: calc(60ch + 1.2cm); max-width: 100%; overflow-x: auto; min-height: 300px; margin: 0 auto 14px; }
+  .botoes { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  button { background: #1e3a5f; color: #fff; border: 0; padding: 9px 16px; border-radius: 5px; font: inherit; font-size: 14px; cursor: pointer; }
+  button:hover { background: #2c5282; }
+  button.sec { background: #64748b; }
+  .aviso { margin: 14px auto 0; max-width: 12.5cm; font-size: 12.5px; color: #9b2c2c; text-align: center; }
+  @media print {
+    @page { margin: 2cm; }
+    body { background: #fff; }
+    header, form, .botoes, .aviso { display: none !important; }
+    main { display: block; padding: 0; }
+    .lado { position: static; }
+    .ficha { margin: 0; border: 1px solid #000; font-size: 9pt; overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<header><h1>Gerador de Ficha Catalográfica (modelo CIP)</h1></header>
+<main>
+  <form id="form" autocomplete="off">
+    <div class="par">
+      <div><label>Sobrenome do autor<input name="sobrenome"></label></div>
+      <div><label>Nome do autor<input name="nome"></label></div>
+    </div>
+    <label>Título<input name="titulo"></label>
+    <label>Subtítulo<input name="subtitulo"></label>
+    <label>Responsabilidade <small>(vazio = nome do autor)</small><input name="responsabilidade"></label>
+    <div class="par">
+      <div><label>Edição <small>(ex.: 2. ed.)</small><input name="edicao"></label></div>
+      <div><label>Ano<input name="ano"></label></div>
+    </div>
+    <div class="par">
+      <div><label>Local de publicação<input name="local"></label></div>
+      <div><label>Editora<input name="editora"></label></div>
+    </div>
+    <div class="par">
+      <div><label>Nº de páginas<input name="paginas"></label></div>
+      <div><label>Ilustrações <small>(ex.: il.)</small><input name="ilustracoes"></label></div>
+    </div>
+    <div class="par">
+      <div><label>Altura (cm)<input name="dimensoes"></label></div>
+      <div><label>ISBN<input name="isbn"></label></div>
+    </div>
+    <label>Série / coleção<input name="serie"></label>
+    <label>Notas <small>(uma por linha)</small><textarea name="notas"></textarea></label>
+    <label>Assuntos <small>(um por linha)</small><textarea name="assuntos"></textarea></label>
+    <label>Entradas secundárias <small>(uma por linha, ex.: Silva, João, orient.)</small><textarea name="secundarias"></textarea></label>
+    <div class="par">
+      <div><label>CDD<input name="cdd"></label></div>
+      <div><label>CDU <small>(opcional)</small><input name="cdu"></label></div>
+    </div>
+    <label>Tabela Cutter <small>(ex.: S586i)</small><input name="cutter"></label>
+    <div class="par">
+      <div><label>Bibliotecário(a)<input name="bibliotecario"></label></div>
+      <div><label>CRB <small>(ex.: CRB-14/1234)</small><input name="crb"></label></div>
+    </div>
+  </form>
+
+  <section class="lado">
+    <div class="ficha" id="ficha"></div>
+    <div class="botoes">
+      <button type="button" id="copiar">Copiar</button>
+            <button type="button" class="sec" id="limpar">Limpar</button>
+    </div>
+    <p class="aviso" id="status" role="status"></p>
+    <p class="aviso">Prof. Dr. Albio fabian Melchioretto<br>Atualização: 12/12/2026.</p>
+  </section>
+</main>
+
+<script>
+const LARGURA = 60;
+
+function romano(n) {
+  const t = [[10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
+  let r = "";
+  for (const [v, s] of t) while (n >= v) { r += s; n -= v; }
+  return r;
+}
+
+function linhas(v) {
+  return v.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+}
+
+function embrulhar(texto, recuo = 4) {
+  const pad = " ".repeat(recuo);
+  const palavras = texto.split(/[ \t\r\n]+/).filter(Boolean);
+  const out = [];
+  let atual = pad;
+  for (const p of palavras) {
+    if (atual.trim() === "") atual += p;
+    else if ((atual + " " + p).length <= LARGURA) atual += " " + p;
+    else { out.push(atual); atual = pad + p; }
+  }
+  if (atual.trim() !== "") out.push(atual);
+  return out.join("\n").replace(/\u00A0/g, " ");
+}
+
+function montarFicha(d) {
+  const sobrenome = d.sobrenome.trim(), nome = d.nome.trim();
+  const autorEntrada = sobrenome && nome ? `${sobrenome}, ${nome}` : (sobrenome || nome);
+  const autorDireto = `${nome} ${sobrenome}`.trim();
+  const titulo = d.titulo.trim(), subtitulo = d.subtitulo.trim();
+  const resp = d.responsabilidade.trim() || autorDireto;
+
+  let areaTitulo = titulo;
+  if (subtitulo) areaTitulo += ` : ${subtitulo}`;
+  if (resp) areaTitulo += ` / ${resp}`;
+  const partes = [];
+  if (areaTitulo) partes.push(areaTitulo + ".");
+  if (d.edicao.trim()) partes.push(d.edicao.trim().replace(/\.+$/, "") + ".");
+  let pub = d.local.trim();
+  if (d.editora.trim()) pub += pub ? ` : ${d.editora.trim()}` : d.editora.trim();
+  if (d.ano.trim()) pub += pub ? `, ${d.ano.trim()}` : d.ano.trim();
+  if (pub) partes.push(pub + ".");
+  const blocoTitulo = partes.join(" -- ");
+
+  let desc = "";
+  if (d.paginas.trim()) {
+    desc = d.paginas.trim();
+    if (/^\d+$/.test(desc)) desc += " p.";
+  }
+  if (d.ilustracoes.trim()) desc += ` : ${d.ilustracoes.trim()}`;
+  if (d.dimensoes.trim()) {
+    const dim = d.dimensoes.trim();
+    desc += /cm$/i.test(dim) ? ` ; ${dim}` : ` ; ${dim} cm`;
+  }
+  if (desc && !desc.endsWith(".")) desc += ".";
+
+  const s = [];
+  if (autorEntrada) s.push(autorEntrada);
+  if (blocoTitulo) s.push(embrulhar(blocoTitulo));
+  if (desc) s.push(embrulhar(desc));
+  if (d.serie.trim()) s.push(embrulhar(`(${d.serie.trim()})`));
+
+  const notas = linhas(d.notas), isbn = d.isbn.trim();
+  if (notas.length || isbn) {
+    s.push("");
+    for (const n of notas) s.push(embrulhar(n.endsWith(".") ? n : n + "."));
+    if (isbn) s.push(embrulhar(`ISBN ${isbn}`));
+  }
+
+  const assuntos = linhas(d.assuntos), secundarias = linhas(d.secundarias);
+  const itens = [];
+  assuntos.forEach((a, i) => itens.push(`${i + 1}.\u00A0${a.replace(/\.+$/, "")}.`));
+  let seq = 1;
+  for (const e of secundarias) itens.push(`${romano(seq++)}.\u00A0${e.replace(/\.+$/, "")}.`);
+  if (titulo) itens.push(`${romano(seq)}.\u00A0Título.`);
+  if (itens.length) { s.push(""); s.push(embrulhar(itens.join(" "))); }
+
+  const classes = [];
+  if (d.cdd.trim()) classes.push(`CDD-${d.cdd.trim()}`);
+  if (d.cdu.trim()) classes.push(`CDU-${d.cdu.trim()}`);
+  const cutter = d.cutter.trim();
+  if (classes.length || cutter) {
+    s.push("");
+    if (classes.length) s.push(classes.join(" ").padStart(LARGURA));
+    if (cutter) s.push(cutter.padStart(LARGURA));
+  }
+
+  if (d.cdd.trim() && assuntos.length) {
+    s.push(""); s.push("Índices para catálogo sistemático:"); s.push("");
+    s.push(`1. ${assuntos[0].replace(/\.+$/, "")} : ${d.cdd.trim()}`);
+  }
+
+  if (d.bibliotecario.trim()) {
+    let l = `Bibliotecário(a): ${d.bibliotecario.trim()}`;
+    if (d.crb.trim()) l += ` – ${d.crb.trim()}`;
+    s.push(""); s.push(l);
+  }
+  return s.join("\n");
+}
+
+const form = document.getElementById("form");
+const ficha = document.getElementById("ficha");
+
+function ler() {
+  const d = {};
+  for (const el of form.elements) if (el.name) d[el.name] = el.value;
+  return d;
+}
+function atualizar() { ficha.textContent = montarFicha(ler()); }
+form.addEventListener("input", atualizar);
+atualizar();
+
+const statusEl = document.getElementById("status");
+function aviso(msg) { statusEl.textContent = msg; }
+
+document.getElementById("copiar").onclick = async () => {
+  const t = ficha.textContent;
+  try { await navigator.clipboard.writeText(t); }
+  catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = t; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+  }
+  aviso("Ficha copiada para a área de transferência.");
+};
+document.getElementById("salvar").onclick = async () => {
+  try {
+    const downloads = await claude.use("downloads");
+    if (!downloads) { aviso("Salvar não está disponível aqui. Use Copiar."); return; }
+    await downloads.save({ filename: "ficha_catalografica.txt", data: ficha.textContent });
+    aviso("Arquivo salvo.");
+  } catch (e) {
+    aviso(e && e.code === "declined" ? "Salvamento cancelado." : "Não foi possível salvar. Use Copiar.");
+  }
+};
+const btnLimpar = document.getElementById("limpar");
+let confirmando = false;
+btnLimpar.onclick = () => {
+  if (!confirmando) {
+    confirmando = true;
+    btnLimpar.textContent = "Confirmar limpeza?";
+    setTimeout(() => { confirmando = false; btnLimpar.textContent = "Limpar"; }, 4000);
+    return;
+  }
+  confirmando = false;
+  btnLimpar.textContent = "Limpar";
+  form.reset();
+  atualizar();
+  aviso("Campos apagados.");
+};
+</script>
+</body>
+</html>
